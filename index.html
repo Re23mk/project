@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive space magazine – مجلة فضاء تفاعلية">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>مجلة مدار | Madar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a1f;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef1ff;--mu:#a9b0d6;--sun:#ffb454;--tea:#4fd1c5;--vio:#8b7bff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(139,123,255,.22),transparent 55%),radial-gradient(ellipse at 90% 45%,rgba(79,209,197,.12),transparent 50%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Cairo',Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header,main,nav{position:relative;z-index:1}
+header{text-align:center;padding:24px 16px 4px}
+header h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:900;margin:0;line-height:1.2;background:linear-gradient(90deg,var(--sun),#ff7a59 50%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:4px 0 0;color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:linear-gradient(var(--bg) 60%,transparent)}
+nav button,.chipb{font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;cursor:pointer;transition:.25s}
+nav button:hover,.chipb:hover{border-color:var(--sun)}
+nav button.on,.chipb.on{background:var(--sun);color:#1b1200;border-color:var(--sun)}
+nav .lg{border-color:var(--tea);color:var(--tea)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 60px}
+.pg{display:none;contain:layout style}.pg.on{display:block;animation:turn .6s ease}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(16deg) translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;margin:.4em 0 .2em}
+p{max-width:70ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(6px);transition:border-color .3s}
+.box:hover{border-color:rgba(255,180,84,.5)}
+#sys{width:100%;height:460px;display:block;border-radius:18px;background:radial-gradient(ellipse at center,rgba(139,123,255,.12),transparent 70%)}
+.pinfo{min-height:110px;border-inline-start:4px solid var(--sun)}
+.pinfo h3{margin:0;color:var(--sun);font-size:1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.facts span{background:rgba(255,255,255,.09);border-radius:10px;padding:0 12px;font-size:.92rem}
+.facts b{color:var(--tea);font-weight:600;margin-inline-end:6px}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;color:var(--mu)}
+input[type=range]{accent-color:var(--sun);width:180px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{text-align:center;padding:14px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tile big{display:block;font-size:2.2rem;font-weight:900;color:var(--sun);line-height:1.2}
+.tile span{font-size:.9rem;color:var(--mu)}
+.row{display:grid;grid-template-columns:90px 1fr 130px;gap:10px;align-items:center;width:100%;font:inherit;color:var(--tx);background:none;border:0;padding:4px 0;cursor:pointer;text-align:start}
+.row:hover .trk{outline:1px solid var(--tea)}
+.row i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:6px;vertical-align:-2px}
+.trk{height:14px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.fil{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--vio),var(--tea));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row.me .fil{background:linear-gradient(90deg,var(--sun),#ff7a59)}
+.row small{color:var(--mu)}
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:16px;margin:10px 8px}
+.ev{display:block;width:100%;text-align:start;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;cursor:pointer;position:relative;transition:.3s}
+.ev::before{content:"";position:absolute;inset-inline-start:-25px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.ev:hover{border-color:var(--sun)}
+.ev b{color:var(--sun);margin-inline-end:10px}
+.ev span{display:none;color:var(--mu);margin-top:4px}
+.ev.open span{display:block;animation:turn .4s}
+input[type=number],input[type=text]{font:inherit;color:var(--tx);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:4px 12px;width:100%;max-width:200px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:8px 18px;background:var(--sun);color:#1b1200;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.96)}
+#fact{font-size:1.15rem;min-height:3.6em}
+.q button{display:block;width:100%;text-align:start;font:inherit;color:var(--tx);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;cursor:pointer}
+.q button:hover{border-color:var(--tea)}
+.q button.ok{background:rgba(79,209,197,.3);border-color:var(--tea)}
+.q button.no{background:rgba(255,90,90,.3);border-color:#ff6b6b}
+.pb{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:12px}.pb div{height:100%;background:var(--sun);transition:width .5s}
+@media(max-width:700px){#sys{height:380px}.row{grid-template-columns:72px 1fr 92px;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <h1 data-i="مجلة مدار|Madar Magazine"></h1>
+  <p data-i="رحلة تفاعلية في الكون|An interactive journey through the universe"></p>
+</header>
+<nav aria-label="Pages">
+  <button class="on" data-p="0" data-i="🌌 الغلاف|🌌 Cover"></button>
+  <button data-p="1" data-i="🪐 قارن الكواكب|🪐 Compare"></button>
+  <button data-p="2" data-i="🚀 رحلات الفضاء|🚀 Missions"></button>
+  <button data-p="3" data-i="⚖️ وزنك في الفضاء|⚖️ Your Weight"></button>
+  <button data-p="4" data-i="🧠 اختبر نفسك|🧠 Quiz"></button>
+  <button class="lg" id="lang">English</button>
+</nav>
+<main>
+<section class="pg on" id="p0">
+  <h2 data-i="النظام الشمسي أمامك الآن|The Solar System, Live"></h2>
+  <p data-i="ثمانية كواكب تدور حول الشمس بسرعات مختلفة. اضغط على أي كوكب لتعرف معلومات حقيقية عنه، وحرّك الشريط لتتحكم في سرعة الزمن.|Eight planets orbit the Sun at different speeds. Click a planet to see real facts, and use the slider to control the speed of time."></p>
+  <canvas id="sys" tabindex="0" role="img" aria-label="Solar system"></canvas>
+  <div class="ctl"><label for="spd" data-i="سرعة الزمن|Time speed"></label><input id="spd" type="range" min="0" max="8" step=".5" value="1"><b id="spv">×1</b></div>
+  <div class="box pinfo"></div>
+  <div class="tiles">
+    <div class="tile"><big class="cnt" data-to="8" data-d="0">8</big><span data-i="كواكب|planets"></span></div>
+    <div class="tile"><big class="cnt" data-to="4.6" data-d="1">4.6</big><span data-i="مليار سنة عمر الشمس|billion years: the Sun’s age"></span></div>
+    <div class="tile"><big class="cnt" data-to="99.8" data-d="1">99.8</big><span data-i="% من كتلة النظام في الشمس|% of the system’s mass is the Sun"></span></div>
+    <div class="tile"><big class="cnt" data-to="149.6" data-d="1">149.6</big><span data-i="مليون كم من الأرض للشمس|million km from Earth to the Sun"></span></div>
+  </div>
+  <p style="color:var(--mu)"><span data-i="إعداد: |By: "></span><input type="text" id="team" data-ph="أسماء الفريق|Team names" style="max-width:240px"></p>
+</section>
+
+<section class="pg" id="p1">
+  <h2 data-i="قارن الكواكب|Compare the Planets"></h2>
+  <p data-i="اختر ما تريد مقارنته، ثم اضغط على أي كوكب لعرض تفاصيله. المقياس تقريبي لتوضيح الفروق الكبيرة.|Pick what to compare, then click a planet for details. The scale is approximate so huge differences stay readable."></p>
+  <div class="ctl" id="mets"></div>
+  <div class="box" id="bars"></div>
+  <div class="box pinfo"></div>
+</section>
+
+<section class="pg" id="p2">
+  <h2 data-i="أهم محطات استكشاف الفضاء|Milestones of Space Exploration"></h2>
+  <p data-i="اضغط على أي حدث لقراءة التفاصيل.|Click an event to read more."></p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section class="pg" id="p3">
+  <h2 data-i="كم يزن جسمك على كواكب أخرى؟|How Much Would You Weigh Elsewhere?"></h2>
+  <p data-i="الجاذبية تختلف من جرم لآخر، فيتغير وزنك وإن بقيت كتلتك ثابتة.|Gravity differs from world to world, so your weight changes even though your mass stays the same."></p>
+  <div class="ctl"><label for="kg" data-i="وزنك على الأرض (كجم)|Your weight on Earth (kg)"></label><input id="kg" type="number" min="1" max="300" value="50"></div>
+  <div class="box" id="wt"></div>
+  <div class="box"><b data-i="هل تعلم؟|Did you know?"></b><p id="fact"></p><button class="btn" id="nf" data-i="معلومة أخرى|Another fact"></button></div>
+</section>
+
+<section class="pg" id="p4">
+  <h2 data-i="اختبر معلوماتك عن الفضاء|Test Your Space Knowledge"></h2>
+  <div class="box q" id="quiz"></div>
+</section>
+</main>
+<script>
+let lang='ar',SPD=1;
+const L=s=>s.split('|')[lang==='ar'?0:1],N=x=>x.toLocaleString('en-US');
+/* ---------- stars + shooting stars (optimized: no per-frame gradients, parallax) ---------- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sc0=document.getElementById('stars'),sx=sc0.getContext('2d');let SW,SH,st=[],sh=[],nx=0,rt;
+function rs(){SW=sc0.width=innerWidth;SH=sc0.height=innerHeight;st=Array.from({length:Math.min(160,SW*SH/9000|0)},()=>({x:Math.random()*SW,y:Math.random()*SH,r:Math.random()*1.3+.3,p:Math.random()*6.3,v:Math.random()*1.5+.5}))}
+rs();addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(rs,150)});
+function drawStars(t){
+  sx.clearRect(0,0,SW,SH);sx.fillStyle='#fff';
+  for(const a of st){sx.globalAlpha=.35+.65*Math.abs(Math.sin(t/1000*a.v+a.p));let y=(a.y-scrollY*a.r*.08)%SH;if(y<0)y+=SH;sx.fillRect(a.x,y,a.r,a.r)}
+  if(!RM&&t>nx){nx=t+4000+Math.random()*5000;sh.push({x:Math.random()*SW*.7,y:Math.random()*SH*.5,l:0})}
+  sx.strokeStyle='#fff';sx.lineWidth=1.5;
+  for(let i=sh.length-1;i>=0;i--){const s=sh[i];s.l+=.018;if(s.l>1){sh.splice(i,1);continue}
+    const x=s.x+s.l*420,y=s.y+s.l*210;sx.globalAlpha=1-s.l;sx.beginPath();sx.moveTo(x,y);sx.lineTo(x-70,y-35);sx.stroke()}
+}
+
+/* ---------- solar system (cached sprites, sun-facing shading, asteroid belt) ---------- */
+
+const P=[
+{k:'mercury',n:'عطارد|Mercury',c:['#e2d9cf','#6f665b'],r:4,sp:4.15,d:4879,dist:57.9,yr:88,day:1407.6,mo:'0',g:.38,t:167,s:'من شروق الشمس إلى شروقها التالي يمر نحو 176 يومًا أرضيًا، أي ضعف سنته.|Sunrise to sunrise takes about 176 Earth days, twice its year.'},
+{k:'venus',n:'الزهرة|Venus',c:['#fff0c2','#b8822f'],r:6.5,sp:1.62,d:12104,dist:108.2,yr:225,day:5832.5,mo:'0',g:.91,t:464,s:'تدور عكس اتجاه معظم الكواكب، ويومها أطول من سنتها.|It spins backward compared with most planets, and its day is longer than its year.'},
+{k:'earth',n:'الأرض|Earth',c:['#8fd3ff','#1b5fb4'],r:6.5,sp:1,d:12742,dist:149.6,yr:365.25,day:23.9,mo:'1',g:1,t:15,s:'نحو 71% من سطحها مغطى بالماء، وهي الكوكب الوحيد المعروف بوجود حياة عليه.|About 71% of its surface is water, and it is the only world known to host life.'},
+{k:'mars',n:'المريخ|Mars',c:['#ffa07a','#a63d1c'],r:5,sp:.53,d:6779,dist:227.9,yr:687,day:24.6,mo:'2',g:.38,t:-65,s:'فيه بركان أوليمبوس مونس، أعلى بركان معروف في المجموعة الشمسية بارتفاع نحو 22 كم.|It hosts Olympus Mons, the tallest known volcano in the solar system at about 22 km.'},
+{k:'jupiter',n:'المشتري|Jupiter',c:['#f3d9b5','#b47a46'],r:13,sp:.084,d:139820,dist:778.5,yr:4333,day:9.9,mo:'90+',g:2.53,t:-110,s:'بقعته الحمراء عاصفة أوسع من الأرض مستمرة منذ قرون.|Its Great Red Spot is a storm wider than Earth that has raged for centuries.'},
+{k:'saturn',n:'زحل|Saturn',c:['#fbe7b0','#c8a15a'],r:11,sp:.034,ring:1,d:116460,dist:1430,yr:10759,day:10.7,mo:'270+',g:1.07,t:-140,s:'كثافته أقل من كثافة الماء، وحلقاته من جليد وصخور.|It is less dense than water, and its rings are made of ice and rock.'},
+{k:'uranus',n:'أورانوس|Uranus',c:['#c8f5f7','#4ab3bd'],r:8,sp:.012,d:50724,dist:2870,yr:30687,day:17.2,mo:'28',g:.89,t:-195,s:'محوره مائل نحو 98 درجة، فيدور وكأنه يتدحرج على جنبه.|Its axis is tilted about 98°, so it rolls around the Sun on its side.'},
+{k:'neptune',n:'نبتون|Neptune',c:['#8fa8ff','#2a3fb8'],r:8,sp:.006,d:49244,dist:4500,yr:60190,day:16.1,mo:'16',g:1.14,t:-200,s:'تصل رياحه إلى نحو 2000 كم/س، من الأسرع في المجموعة الشمسية.|Its winds reach about 2,000 km/h, among the fastest in the solar system.'}
+];
+const cv=document.getElementById('sys'),g=cv.getContext('2d');
+let W=0,H=0,pos=[],sel=-1,hov=-1,vis=true;
+const D=Math.min(devicePixelRatio||1,2);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*D;cv.height=h*D;g.setTransform(D,0,0,D,0,0);W=w;H=h}
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+cv.addEventListener('mousemove',e=>{hov=hit(e)});
+cv.addEventListener('mouseleave',()=>{hov=-1});
+function mk(p,i){
+  const R=Math.round(p.r*3),b=document.createElement('canvas'),s=document.createElement('canvas');
+  b.width=b.height=s.width=s.height=R*2;
+  let c=b.getContext('2d');c.beginPath();c.arc(R,R,R,0,6.3);c.clip();
+  let gr=c.createRadialGradient(R*.7,R*.7,R*.1,R,R,R);gr.addColorStop(0,p.c[0]);gr.addColorStop(1,p.c[1]);c.fillStyle=gr;c.fillRect(0,0,R*2,R*2);
+  if(i>=4)for(let k=0;k<9;k++){c.fillStyle='rgba('+(k%2?'90,50,20':'255,240,210')+','+(.12+.1*Math.abs(Math.sin(k*2.3+i)))+')';c.fillRect(0,R*(.1+k*.2),R*2,R*.13)}
+  if(p.k==='earth'){c.fillStyle='#3a9b4f';[[.8,.7,.35,.22],[1.25,1.2,.3,.4],[1.1,.35,.22,.12]].forEach(a=>{c.beginPath();c.ellipse(R*a[0],R*a[1],R*a[2],R*a[3],.5,0,6.3);c.fill()});c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,R*.9,R*2,R*.1)}
+  if(p.k==='mars'){c.fillStyle='rgba(255,255,255,.8)';c.fillRect(0,0,R*2,R*.14)}
+  c=s.getContext('2d');c.beginPath();c.arc(R,R,R,0,6.3);c.clip();
+  gr=c.createLinearGradient(0,0,R*2,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.4,'rgba(0,0,10,0)');gr.addColorStop(1,'rgba(0,0,15,.82)');c.fillStyle=gr;c.fillRect(0,0,R*2,R*2);
+  return [b,s]
+}
+const bits=P.map((p,i)=>{p.a=i*.9+1;return mk(p,i)});
+const sun=document.createElement('canvas');sun.width=sun.height=240;
+{const c=sun.getContext('2d'),r=c.createRadialGradient(120,120,6,120,120,120);r.addColorStop(0,'#fffbe0');r.addColorStop(.18,'#ffd36b');r.addColorStop(.32,'#ff9a3c');r.addColorStop(.6,'rgba(255,110,40,.18)');r.addColorStop(1,'rgba(255,90,40,0)');c.fillStyle=r;c.fillRect(0,0,240,240)}
+const belt=Array.from({length:160},()=>({a:Math.random()*6.3,d:Math.random()*.035-.0175,s:Math.random()+.6}));
+function ring(x,y,r,front){
+  const a=front?0:Math.PI,b=front?Math.PI:6.3;
+  g.strokeStyle='rgba(235,210,150,.55)';g.lineWidth=5;g.beginPath();g.ellipse(x,y,r*1.7,r*.6,-.4,a,b);g.stroke();
+  g.strokeStyle='rgba(250,235,185,.9)';g.lineWidth=2;g.beginPath();g.ellipse(x,y,r*2.1,r*.75,-.4,a,b);g.stroke()
+}
+function drawSys(t){
+  if(!W)return;g.clearRect(0,0,W,H);g.globalAlpha=1;
+  const cx=W/2,cy=H/2,mx=W/2-16,my=H/2-16,n=P.length,sr=70*(1+Math.sin(t/600)*.04);
+  g.drawImage(sun,cx-sr,cy-sr,sr*2,sr*2);
+  g.fillStyle='rgba(200,190,170,.7)';
+  for(const b of belt){if(!RM)b.a+=.0006*b.s*SPD;const k=4.7/(n+.2)+b.d;g.fillRect(cx+Math.cos(b.a)*mx*k,cy+Math.sin(b.a)*my*k,b.s,b.s)}
+  pos=[];
+  P.forEach((p,i)=>{
+    const k=(i+1.2)/(n+.2),rx=mx*k,ry=my*k;
+    g.strokeStyle=i===sel?'rgba(79,209,197,.5)':'rgba(255,255,255,.1)';g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,6.3);g.stroke();
+    if(!RM)p.a+=p.sp*.012*SPD;
+    const x=cx+Math.cos(p.a)*rx,y=cy+Math.sin(p.a)*ry,r=p.r*(1+Math.sin(p.a)*.12);pos.push([x,y,p.r]);
+    if(p.ring)ring(x,y,r,0);
+    g.drawImage(bits[i][0],x-r,y-r,r*2,r*2);
+    g.save();g.translate(x,y);g.rotate(Math.atan2(cy-y,cx-x)+Math.PI);g.drawImage(bits[i][1],-r,-r,r*2,r*2);g.restore();
+    if(p.ring)ring(x,y,r,1);
+    if(p.k==='earth'){const m=t/600;g.fillStyle='#e4e4e4';g.beginPath();g.arc(x+Math.cos(m)*(r+9),y+Math.sin(m)*(r+9)*.5,1.8,0,6.3);g.fill()}
+    if(W>560||i===sel||i===hov){g.fillStyle='rgba(238,241,255,'+(i===sel||i===hov?1:.55)+')';g.font='600 11px Cairo,sans-serif';g.textAlign='center';g.fillText(L(p.n),x,y+r+15)}
+    if(i===sel){const q=(t/20)%30;g.strokeStyle='rgba(79,209,197,'+(1-q/30)+')';g.lineWidth=2;g.beginPath();g.arc(x,y,r+4+q,0,6.3);g.stroke()}
+  })
+}
+(function loop(t){drawStars(t);if(vis)drawSys(t);requestAnimationFrame(loop)})(0);
+
+const yrF=p=>p.yr<700?N(p.yr)+L(' يوم أرضي| Earth days'):(p.yr/365.25).toFixed(1)+L(' سنة أرضية| Earth years');
+const dayF=p=>p.day>48?(p.day/24).toFixed(0)+L(' يوم أرضي| Earth days'):p.day.toFixed(1)+L(' ساعة| hours');
+function info(){
+  document.querySelectorAll('.pinfo').forEach(el=>{
+    if(sel<0){el.innerHTML='<h3>'+L('الشمس|The Sun')+'</h3><p>'+L('اضغط على كوكب. الشمس نجم قطره نحو 1.39 مليون كم، وحرارة سطحه نحو 5500°م.|Click a planet. The Sun is a star about 1.39 million km wide with a surface near 5,500°C.')+'</p>';return}
+    const p=P[sel],f=[['القطر|Diameter',N(p.d)+L(' كم| km')],['البعد عن الشمس|Distance from Sun',N(p.dist)+L(' مليون كم| M km')],['السنة|Year',yrF(p)],['اليوم|Day',dayF(p)],['الأقمار|Moons',p.mo],['الجاذبية|Gravity','×'+p.g],['الحرارة|Temp',p.t+'°C']];
+    el.innerHTML='<h3>'+L(p.n)+'</h3><div class="facts">'+f.map(x=>'<span><b>'+L(x[0])+'</b>'+x[1]+'</span>').join('')+'</div><p>'+L(p.s)+'</p>'})
+}
+function pick(i){sel=i;info();bars()}
+function hit(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=1e9;pos.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<p[2]+14&&d<bd){bd=d;best=i}});return best}
+cv.addEventListener('click',e=>{const i=hit(e);if(i>=0)pick(i)});
+cv.addEventListener('mousemove',e=>{cv.style.cursor=hit(e)>=0?'pointer':'default'});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){pick((sel+(e.key==='ArrowLeft'?1:-1)+P.length)%P.length);e.preventDefault()}});
+document.getElementById('spd').oninput=e=>{SPD=+e.target.value;document.getElementById('spv').textContent='×'+SPD};
+
+/* compare bars */
+let met='d';
+const M={d:['القطر|Diameter',p=>p.d,p=>N(p.d)+L(' كم| km')],dist:['البعد عن الشمس|Distance',p=>p.dist,p=>N(p.dist)+L(' مليون كم| M km')],yr:['طول السنة|Year length',p=>p.yr,yrF],day:['طول اليوم|Day length',p=>p.day,dayF],g:['الجاذبية|Gravity',p=>p.g,p=>'×'+p.g]};
+function bars(){
+  const m=M[met],mx=Math.max(...P.map(m[1]));
+  document.getElementById('mets').innerHTML=Object.keys(M).map(k=>'<button class="chipb'+(k===met?' on':'')+'" data-m="'+k+'">'+L(M[k][0])+'</button>').join('');
+  document.getElementById('bars').innerHTML=P.map((p,i)=>'<button class="row'+(i===sel?' me':'')+'" data-i2="'+i+'"><span><i style="background:'+p.c[1]+'"></i>'+L(p.n)+'</span><span class="trk"><div class="fil" data-w="'+Math.sqrt(m[1](p)/mx)*100+'"></div></span><small>'+m[2](p)+'</small></button>').join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.fil').forEach(f=>f.style.width=Math.max(3,f.dataset.w)+'%')));
+}
+document.getElementById('p1').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-i2]');if(m){met=m.dataset.m;bars()}else if(r)pick(+r.dataset.i2)});
+
+/* missions */
+const EV=[
+['1957','سبوتنيك 1|Sputnik 1','أطلق الاتحاد السوفيتي أول قمر صناعي في العالم في 4 أكتوبر 1957.|The Soviet Union launched the first artificial satellite on 4 October 1957.'],
+['1961','يوري جاجارين|Yuri Gagarin','في 12 أبريل 1961 أصبح أول إنسان يدور حول الأرض في رحلة استغرقت نحو 108 دقائق.|On 12 April 1961 he became the first human to orbit Earth, in a flight of about 108 minutes.'],
+['1969','أبولو 11|Apollo 11','في 20 يوليو 1969 مشى نيل أرمسترونج وباز ألدرين على سطح القمر.|On 20 July 1969 Neil Armstrong and Buzz Aldrin walked on the Moon.'],
+['1977','فويجر 1|Voyager 1','انطلق في سبتمبر 1977، ودخل الفضاء بين النجمي عام 2012، وهو أبعد جسم صنعه الإنسان.|Launched in September 1977, it entered interstellar space in 2012 and is the farthest human-made object.'],
+['1990','تلسكوب هابل|Hubble Telescope','أُطلق في أبريل 1990 ويلتقط صورًا مذهلة للمجرات من مداره حول الأرض.|Launched in April 1990, it captures stunning images of galaxies from orbit around Earth.'],
+['1998','محطة الفضاء الدولية|International Space Station','بدأ تركيبها بالوحدة الأولى عام 1998، ويعيش فيها رواد فضاء بشكل مستمر منذ عام 2000.|Assembly began in 1998, and astronauts have lived aboard continuously since 2000.'],
+['2012','مسبار كيريوسيتي|Curiosity Rover','هبط على المريخ في أغسطس 2012 ليبحث في فوهة جيل عن علامات حياة قديمة.|It landed on Mars in August 2012 to search Gale Crater for signs of ancient habitability.'],
+['2021','تلسكوب جيمس ويب|James Webb Telescope','أُطلق في 25 ديسمبر 2021 ويرصد الكون بالأشعة تحت الحمراء ليرى أقدم المجرات.|Launched on 25 December 2021, it observes in infrared to see the earliest galaxies.'],
+['2022','أرتميس 1|Artemis I','رحلة غير مأهولة لكبسولة أوريون حول القمر في نوفمبر وديسمبر 2022 تمهيدًا لعودة البشر.|An uncrewed Orion capsule flew around the Moon in Nov–Dec 2022, paving the way for humans to return.']];
+function tl(){document.getElementById('tl').innerHTML=EV.map(e=>'<button class="ev"><b>'+e[0]+'</b>'+L(e[1])+'<span>'+L(e[2])+'</span></button>').join('')}
+document.getElementById('tl').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)b.classList.toggle('open')});
+
+/* weight */
+const WB=[['القمر|Moon',.165,'#bbb'],...P.map(p=>[p.n,p.g,p.c[1]])];
+function wt(){
+  const kg=Math.max(0,+document.getElementById('kg').value||0),mx=Math.max(...WB.map(w=>w[1]))*kg||1;
+  document.getElementById('wt').innerHTML=WB.map(w=>'<div class="row'+(w[0].startsWith('الأرض')?' me':'')+'" style="cursor:default"><span><i style="background:'+w[2]+'"></i>'+L(w[0])+'</span><span class="trk"><div class="fil" style="width:'+Math.max(2,w[1]*kg/mx*100)+'%"></div></span><small>'+(w[1]*kg).toFixed(1)+L(' كجم| kg')+'</small></div>').join('')
+}
+document.getElementById('kg').oninput=wt;
+const FC=[
+'ضوء الشمس يحتاج نحو 8 دقائق و20 ثانية ليصل إلى الأرض.|Sunlight takes about 8 minutes 20 seconds to reach Earth.',
+'يوم الزهرة (243 يومًا أرضيًا) أطول من سنتها (225 يومًا).|A day on Venus (243 Earth days) is longer than its year (225 days).',
+'تدور محطة الفضاء الدولية حول الأرض كل 90 دقيقة تقريبًا بسرعة نحو 28 ألف كم/س.|The ISS circles Earth about every 90 minutes at roughly 28,000 km/h.',
+'مجرة درب التبانة تضم مئات المليارات من النجوم.|The Milky Way holds hundreds of billions of stars.',
+'آثار أقدام رواد أبولو على القمر باقية لأنه لا توجد رياح أو أمطار تمحوها.|Apollo footprints on the Moon last because no wind or rain erases them.',
+'في الفضاء لا ينتقل الصوت لأنه لا يوجد هواء ينقله.|Sound cannot travel in space because there is no air to carry it.',
+'مسبار فويجر 1 على بعد أكثر من 24 مليار كم من الأرض.|Voyager 1 is more than 24 billion km from Earth.',
+'يبتعد القمر عن الأرض نحو 3.8 سم كل عام.|The Moon drifts away from Earth about 3.8 cm every year.'];
+let fi=0;const fact=()=>{document.getElementById('fact').textContent=L(FC[fi])};
+document.getElementById('nf').onclick=()=>{let n;do n=Math.random()*FC.length|0;while(n===fi);fi=n;fact()};
+
+/* quiz */
+const Q=[
+['ما أكبر كواكب المجموعة الشمسية؟|Which is the largest planet?',['المشتري|Jupiter','زحل|Saturn','الأرض|Earth'],0],
+['أي كوكب يُعرف بالكوكب الأحمر؟|Which planet is called the Red Planet?',['الزهرة|Venus','المريخ|Mars','عطارد|Mercury'],1],
+['من أول إنسان سافر إلى الفضاء؟|Who was the first human in space?',['نيل أرمسترونج|Neil Armstrong','يوري جاجارين|Yuri Gagarin','باز ألدرين|Buzz Aldrin'],1],
+['كم يستغرق ضوء الشمس ليصل إلى الأرض؟|How long does sunlight take to reach Earth?',['نحو 8 دقائق|About 8 minutes','نحو 8 ثوانٍ|About 8 seconds','نحو 8 ساعات|About 8 hours'],0],
+['أي كوكب هو الأسخن؟|Which planet is the hottest?',['عطارد|Mercury','الزهرة|Venus','المريخ|Mars'],1],
+['في أي عام مشى الإنسان على القمر لأول مرة؟|In which year did humans first walk on the Moon?',['1969|1969','1957|1957','1981|1981'],0],
+['أي كوكب له أشهر حلقات؟|Which planet has the most famous rings?',['المشتري|Jupiter','نبتون|Neptune','زحل|Saturn'],2]];
+let qi=0,qs=0,qa=-1;
+function quiz(){
+  const el=document.getElementById('quiz');
+  if(qi>=Q.length){const w=qs>=6?'أنت رائد فضاء حقيقي! 🚀|You are a true astronaut! 🚀':qs>=4?'أداء رائع، استمر! 🌟|Great job, keep going! 🌟':'راجع الصفحات وحاول مرة أخرى. 🌍|Review the pages and try again. 🌍';
+    el.innerHTML='<h3>'+L('نتيجتك|Your score')+': '+qs+' / '+Q.length+'</h3><p>'+L(w)+'</p><button class="btn" id="rs">'+L('ابدأ من جديد|Restart')+'</button>';document.getElementById('rs').onclick=()=>{qi=qs=0;qa=-1;quiz()};return}
+  const q=Q[qi];
+  el.innerHTML='<div class="pb"><div style="width:'+qi/Q.length*100+'%"></div></div><b>'+(qi+1)+'/'+Q.length+' – '+L(q[0])+'</b>'+q[1].map((o,i)=>'<button data-o="'+i+'" class="'+(qa<0?'':i===q[2]?'ok':i===qa?'no':'')+'">'+L(o)+'</button>').join('')+(qa>=0?'<button class="btn" id="nx" style="width:auto">'+L('التالي|Next')+'</button>':'');
+}
+document.getElementById('quiz').addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o&&qa<0){qa=+o.dataset.o;if(qa===Q[qi][2])qs++;quiz()}else if(e.target.id==='nx'){qi++;qa=-1;quiz()}});
+
+/* language + pages */
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{if(!e.classList.contains('pinfo'))e.textContent=L(e.dataset.i)});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=L(e.dataset.ph));
+  document.getElementById('lang').textContent=l==='ar'?'English':'عربي';
+  document.title=l==='ar'?'مجلة مدار':'Madar Magazine';
+  info();bars();tl();wt();fact();quiz();
+  try{localStorage.setItem('lang',l)}catch(_){}
+}
+document.getElementById('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+const tabs=[...document.querySelectorAll('nav [data-p]')],pgs=[...document.querySelectorAll('.pg')];
+function count(){document.querySelectorAll('.cnt').forEach(c=>{const to=+c.dataset.to,d=+c.dataset.d,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);c.textContent=(to*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)})}
+tabs.forEach(b=>b.onclick=()=>{const i=+b.dataset.p;tabs.forEach((t,j)=>t.classList.toggle('on',i===j));pgs.forEach((p,j)=>p.classList.toggle('on',i===j));if(i===0&&!RM)count();if(i===1)bars();if(i===3)wt();scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('team').oninput=e=>{try{localStorage.setItem('team',e.target.value)}catch(_){}};
+try{const t=localStorage.getItem('team');if(t)document.getElementById('team').value=t}catch(_){}
+let sl='ar';try{sl=localStorage.getItem('lang')||'ar'}catch(_){}
+setLang(sl);if(!RM)count();
+</script>
+</body>
+</html>
